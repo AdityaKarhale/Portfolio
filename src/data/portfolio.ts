@@ -71,6 +71,7 @@ export interface ProjectItem {
   bullets: string[]
   githubUrl: string | null
   liveUrl: string | null
+  liveNote: string | null
   screenshots: string[]
 }
 
@@ -215,8 +216,12 @@ export const portfolio: PortfolioData = {
         'Designed a relational MySQL schema and wrote JDBC-based queries to handle inventory, orders, and user data with consistent state.',
         'Implemented Servlet-based request handling to separate business logic from presentation, mirroring standard enterprise application structure.',
       ],
-      githubUrl: null, // TODO: add real URL
-      liveUrl: null, // TODO: add real URL
+      // TODO: paste the GitHub repo URL here
+      githubUrl: null,
+      // TODO: paste the live demo URL here
+      liveUrl: null,
+      liveNote: null,
+      // TODO: add screenshot paths, e.g. '/projects/online-bookstore/1.png' (files go in public/projects/online-bookstore/)
       screenshots: [],
     },
     {
@@ -232,8 +237,12 @@ export const portfolio: PortfolioData = {
         'Added in-app messaging and transaction tracking so users could coordinate and complete a full lend/sell exchange end to end.',
         'Designed the MongoDB schema for users, listings, and conversations, exposed via REST APIs with Express/Node for the React front end.',
       ],
-      githubUrl: null, // TODO: add real URL
-      liveUrl: null, // TODO: add real URL
+      // TODO: paste the GitHub repo URL here
+      githubUrl: null,
+      // TODO: paste the live demo URL here
+      liveUrl: null,
+      liveNote: null,
+      // TODO: add screenshot paths, e.g. '/projects/weshare/1.png' (files go in public/projects/weshare/)
       screenshots: [],
     },
     {
@@ -247,8 +256,12 @@ export const portfolio: PortfolioData = {
         'Built two iterations of a library system: an initial C++ console version using file handling and class-based modular design, followed by a Python/SQLite version with CRUD operations and a Tkinter GUI.',
         'Maintained relational data integrity across book and student records while moving from flat-file storage to a proper database backend.',
       ],
-      githubUrl: null, // TODO: add real URL
-      liveUrl: null, // TODO: add real URL
+      // TODO: paste the GitHub repo URL here
+      githubUrl: null,
+      // TODO: paste the live demo URL here
+      liveUrl: null,
+      liveNote: 'Desktop application (C++ console / Python Tkinter GUI)',
+      // TODO: add screenshot paths, e.g. '/projects/library-management/1.png' (files go in public/projects/library-management/)
       screenshots: [],
     },
     {
@@ -263,8 +276,12 @@ export const portfolio: PortfolioData = {
         'Used WebSockets for low-latency, real-time communication between the mobile client and the Windows host application.',
         'Integrated native Android notifications via the Media Session API and packaged the mobile client as a PWA for cross-device use.',
       ],
-      githubUrl: null, // TODO: add real URL
-      liveUrl: null, // TODO: add real URL
+      // TODO: paste the GitHub repo URL here
+      githubUrl: null,
+      // TODO: paste the live demo URL here
+      liveUrl: null,
+      liveNote: 'Requires Windows host application on local network',
+      // TODO: add screenshot paths, e.g. '/projects/media-remote-controller/1.png' (files go in public/projects/media-remote-controller/)
       screenshots: [],
     },
   ],

@@ -31,7 +31,7 @@ function renderAppBody(appId: AppId, payload?: OpenAppPayload) {
     case 'skills':
       return <Skills />
     case 'projects':
-      return <Projects projectId={payload?.projectId} />
+      return <Projects payload={payload} />
     case 'education':
       return <Education />
     case 'contact':
@@ -145,7 +145,13 @@ export function Window({ windowState, isFocused, isMobile }: WindowProps) {
           onClose={() => closeWindow(windowState.id)}
         />
 
-        <div className="window-scroll flex-1 overflow-y-auto p-5">
+        <div
+          className={
+            windowState.appId === 'projects'
+              ? 'flex-1 overflow-hidden'
+              : 'window-scroll flex-1 overflow-y-auto p-5'
+          }
+        >
           {renderAppBody(windowState.appId, windowState.payload)}
         </div>
       </motion.section>
@@ -239,7 +245,13 @@ export function Window({ windowState, isFocused, isMobile }: WindowProps) {
           onClose={() => closeWindow(windowState.id)}
         />
 
-        <div className="window-scroll flex-1 overflow-y-auto p-5 sm:p-6">
+        <div
+          className={
+            windowState.appId === 'projects'
+              ? 'flex-1 overflow-hidden'
+              : 'window-scroll flex-1 overflow-y-auto p-5 sm:p-6'
+          }
+        >
           {renderAppBody(windowState.appId, windowState.payload)}
         </div>
       </motion.section>

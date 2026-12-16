@@ -14,6 +14,7 @@ const { profile } = portfolio
 import { useAppsStore } from '../../store/useAppsStore'
 import { useThemeStore } from '../../store/useThemeStore'
 import { Z_INDEX } from '../../styles/zIndex'
+import { ProjectIcon } from '../windows/projects/projectIcons'
 
 interface CommandPaletteProps {
   isOpen: boolean
@@ -54,6 +55,15 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       }
     })
 
+    const projectActions: CommandAction[] = portfolio.projects.map((project) => ({
+      id: `project-${project.id}`,
+      label: `Project: ${project.shortName}`,
+      hint: 'Project',
+      keywords: `${project.title} ${project.shortName} ${project.stack.join(' ')} project`,
+      icon: <ProjectIcon projectId={project.id} className="h-4 w-4" />,
+      run: () => openApp('projects', { projectId: project.id }),
+    }))
+
     const linkActions: CommandAction[] = profile.links.map((link) => ({
       id: `link-${link.id}`,
       label: link.id === 'email' ? 'Email Me' : `Open ${link.label}`,
@@ -72,6 +82,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
     return [
       ...appActions,
+      ...projectActions,
       ...linkActions,
       {
         id: 'download-resume',
