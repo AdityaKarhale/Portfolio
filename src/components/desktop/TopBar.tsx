@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import { Search } from 'lucide-react'
-import { TOP_BAR_APPS } from '../../data/portfolio'
-import { profile } from '../../data/profile'
+import { TOP_BAR_APPS, portfolio } from '../../data/portfolio'
+
+const { profile } = portfolio
 import { useAppsStore } from '../../store/useAppsStore'
 import { Z_INDEX } from '../../styles/zIndex'
 import { Clock } from './Clock'

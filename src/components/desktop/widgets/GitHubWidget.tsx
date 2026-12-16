@@ -1,6 +1,8 @@
 import { ExternalLink } from 'lucide-react'
 import { useEffect, useState, type RefObject } from 'react'
-import { profile } from '../../../data/profile'
+import { portfolio } from '../../../data/portfolio'
+
+const { profile } = portfolio
 import { DraggableWidget } from './DraggableWidget'
 
 interface GitHubWidgetProps {
@@ -171,7 +173,7 @@ export function GitHubWidget({
         </div>
 
         <a
-          href={profile.githubUrl}
+          href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View profile on GitHub"

@@ -8,8 +8,7 @@ import {
 } from 'framer-motion'
 import { MoreHorizontal } from 'lucide-react'
 import { useRef } from 'react'
-import { MOBILE_DOCK_APP_IDS, type AppId } from '../../data/portfolio'
-import { profile } from '../../data/profile'
+import { MOBILE_DOCK_APP_IDS, portfolio, type AppId } from '../../data/portfolio'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useAppsStore, type AppDefinition } from '../../store/useAppsStore'
 import { useWindowsStore } from '../../store/windows'
@@ -106,6 +105,7 @@ export function Dock({
   onToggleStartMenu,
   onCloseStartMenu,
 }: DockProps) {
+  const { profile } = portfolio
   const apps = useAppsStore((state) => state.apps)
   const openApp = useAppsStore((state) => state.openApp)
   const windows = useWindowsStore((state) => state.windows)

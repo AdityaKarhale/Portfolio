@@ -8,7 +8,9 @@ import {
   Sun,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { profile } from '../../data/profile'
+import { portfolio } from '../../data/portfolio'
+
+const { profile } = portfolio
 import { useAppsStore } from '../../store/useAppsStore'
 import { useThemeStore } from '../../store/useThemeStore'
 import { Z_INDEX } from '../../styles/zIndex'

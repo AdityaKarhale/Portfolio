@@ -1,7 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Download, FolderGit2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { profile } from '../../data/profile'
+import { portfolio } from '../../data/portfolio'
+
+const { profile } = portfolio
 import { useAppsStore } from '../../store/useAppsStore'
 
 function useTypewriter(words: string[], disabled: boolean) {

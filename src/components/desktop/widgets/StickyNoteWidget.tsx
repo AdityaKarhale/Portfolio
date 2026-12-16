@@ -1,6 +1,8 @@
 import { Pencil } from 'lucide-react'
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { profile } from '../../../data/profile'
+import { portfolio } from '../../../data/portfolio'
+
+const { profile } = portfolio
 import { DraggableWidget } from './DraggableWidget'
 
 interface StickyNoteWidgetProps {

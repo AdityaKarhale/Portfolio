@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { RefObject } from 'react'
-import { profile } from '../../../data/profile'
+import { portfolio } from '../../../data/portfolio'
 import { DraggableWidget } from './DraggableWidget'
 
 interface CurrentlyBuildingWidgetProps {
@@ -37,7 +37,7 @@ export function CurrentlyBuildingWidget({
       </div>
 
       <ul className="space-y-2">
-        {profile.currentlyBuilding.map((item, idx) => (
+        {portfolio.currentlyBuilding.map((item, idx) => (
           <li key={item} className="space-y-1">
             <div className="flex items-center justify-between gap-2">
               <span className="truncate text-[11px] font-medium text-text/90">
