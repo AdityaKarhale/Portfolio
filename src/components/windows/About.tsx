@@ -1,4 +1,5 @@
-/** Placeholder About application window content. */
+import { AppPlaceholder } from './AppPlaceholder'
+
 export function About() {
-  return null
+  return <AppPlaceholder appId="about" />
 }

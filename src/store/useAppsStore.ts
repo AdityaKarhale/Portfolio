@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { create } from 'zustand'
 import type { AppId } from '../data/portfolio'
+import { useWindowsStore } from './windows'
 
 export interface AppDefinition {
   id: AppId
@@ -29,20 +30,18 @@ export const APPS: AppDefinition[] = [
   { id: 'resume', title: 'Resume', icon: FileText },
 ]
 
+export function getAppDefinition(id: AppId): AppDefinition {
+  return APPS.find((app) => app.id === id) ?? APPS[0]
+}
+
 interface AppsState {
   apps: AppDefinition[]
-  runningApps: AppId[]
   openApp: (id: AppId, payload?: OpenAppPayload) => void
 }
 
 export const useAppsStore = create<AppsState>(() => ({
   apps: APPS,
-  runningApps: [],
   openApp: (id, payload) => {
-    if (payload) {
-      console.log(id, payload)
-    } else {
-      console.log(id)
-    }
+    useWindowsStore.getState().openApp(id, payload)
   },
 }))

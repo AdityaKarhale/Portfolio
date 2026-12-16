@@ -3,6 +3,7 @@ import { Search } from 'lucide-react'
 import { TOP_BAR_APPS } from '../../data/portfolio'
 import { profile } from '../../data/profile'
 import { useAppsStore } from '../../store/useAppsStore'
+import { Z_INDEX } from '../../styles/zIndex'
 import { Clock } from './Clock'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -20,8 +21,9 @@ export function TopBar({ onOpenCommandPalette }: TopBarProps) {
       transition={{ duration: 0.2, ease: 'easeOut' }}
       onClick={(event) => event.stopPropagation()}
       onContextMenu={(event) => event.stopPropagation()}
+      style={{ zIndex: Z_INDEX.TOP_BAR }}
       className={[
-        'relative z-30 flex h-9 w-full shrink-0 items-center justify-between px-3 sm:px-5',
+        'relative flex h-9 w-full shrink-0 items-center justify-between px-3 sm:px-5',
         'border-b border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl',
       ].join(' ')}
     >

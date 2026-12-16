@@ -1,4 +1,5 @@
-/** Placeholder Resume application window content. */
+import { AppPlaceholder } from './AppPlaceholder'
+
 export function Resume() {
-  return null
+  return <AppPlaceholder appId="resume" />
 }

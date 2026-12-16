@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { profile } from '../../data/profile'
 import { useAppsStore } from '../../store/useAppsStore'
 import { useThemeStore } from '../../store/useThemeStore'
+import { Z_INDEX } from '../../styles/zIndex'
 
 interface CommandPaletteProps {
   isOpen: boolean
@@ -147,7 +148,8 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
           onClick={handleClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/35 px-4 pt-20 sm:pt-28 backdrop-blur-xs"
+          style={{ zIndex: Z_INDEX.OVERLAYS }}
+          className="fixed inset-0 flex items-start justify-center bg-black/35 px-4 pt-20 sm:pt-28 backdrop-blur-xs"
         >
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: -8 }}

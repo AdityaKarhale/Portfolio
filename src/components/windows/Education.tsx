@@ -1,4 +1,5 @@
-/** Placeholder Education application window content. */
+import { AppPlaceholder } from './AppPlaceholder'
+
 export function Education() {
-  return null
+  return <AppPlaceholder appId="education" />
 }

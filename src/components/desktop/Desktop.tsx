@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { useWindowsStore } from '../../store/windows'
+import { Z_INDEX } from '../../styles/zIndex'
+import { WindowManager } from '../windows/WindowManager'
 import { CommandPalette } from './CommandPalette'
 import { ContextMenu } from './ContextMenu'
 import { DesktopFolders } from './DesktopFolders'
@@ -17,8 +20,12 @@ export function Desktop() {
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const isCoarsePointer = useMediaQuery('(pointer: coarse)')
 
+  const focusedWindowId = useWindowsStore((state) => state.focusedWindowId)
+  const closeWindow = useWindowsStore((state) => state.closeWindow)
+
   const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null)
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
+  const [isStartMenuOpen, setIsStartMenuOpen] = useState(false)
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null)
   const [githubRefreshToken, setGithubRefreshToken] = useState(0)
 
@@ -29,13 +36,31 @@ export function Desktop() {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setContextMenuPos(null)
+        setIsStartMenuOpen(false)
         setIsCommandPaletteOpen((prev) => !prev)
+        return
+      }
+
+      if (
+        event.key === 'Escape' &&
+        !isCommandPaletteOpen &&
+        !isStartMenuOpen &&
+        contextMenuPos === null &&
+        focusedWindowId
+      ) {
+        closeWindow(focusedWindowId)
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
+  }, [
+    closeWindow,
+    contextMenuPos,
+    focusedWindowId,
+    isCommandPaletteOpen,
+    isStartMenuOpen,
+  ])
 
   const handleRefresh = useCallback(() => {
     try {
@@ -44,6 +69,15 @@ export function Desktop() {
       // Ignore storage errors
     }
     setGithubRefreshToken((token) => token + 1)
+  }, [])
+
+  const handleToggleStartMenu = useCallback(() => {
+    setContextMenuPos(null)
+    setIsStartMenuOpen((prev) => !prev)
+  }, [])
+
+  const handleCloseStartMenu = useCallback(() => {
+    setIsStartMenuOpen(false)
   }, [])
 
   return (
@@ -55,6 +89,7 @@ export function Desktop() {
       <main
         ref={desktopBoundsRef}
         aria-label="Desktop workspace"
+        style={{ zIndex: Z_INDEX.DESKTOP_CONTENT }}
         onClick={() => {
           setSelectedFolderId(null)
           setContextMenuPos(null)
@@ -63,7 +98,7 @@ export function Desktop() {
           event.preventDefault()
           setContextMenuPos({ x: event.clientX, y: event.clientY })
         }}
-        className="relative z-10 flex-1 overflow-y-auto px-4 pt-6 pb-24 sm:px-6 sm:pt-10 lg:overflow-hidden lg:pt-5 lg:pb-20"
+        className="relative flex-1 overflow-y-auto px-4 pt-6 pb-24 sm:px-6 sm:pt-10 lg:overflow-hidden lg:pt-5 lg:pb-20"
       >
         <div className="flex h-full w-full flex-col gap-8 lg:grid lg:grid-cols-[320px_1fr_auto] lg:items-center lg:gap-6">
           {/* Center Hero */}
@@ -107,7 +142,13 @@ export function Desktop() {
         </div>
       </main>
 
-      <Dock />
+      <WindowManager />
+
+      <Dock
+        isStartMenuOpen={isStartMenuOpen}
+        onToggleStartMenu={handleToggleStartMenu}
+        onCloseStartMenu={handleCloseStartMenu}
+      />
 
       <CommandPalette
         isOpen={isCommandPaletteOpen}

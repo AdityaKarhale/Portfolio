@@ -7,27 +7,37 @@ import {
   type MotionValue,
 } from 'framer-motion'
 import { MoreHorizontal } from 'lucide-react'
-import { useCallback, useRef, useState } from 'react'
-import { MOBILE_DOCK_APP_IDS } from '../../data/portfolio'
+import { useRef } from 'react'
+import { MOBILE_DOCK_APP_IDS, type AppId } from '../../data/portfolio'
 import { profile } from '../../data/profile'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useAppsStore, type AppDefinition } from '../../store/useAppsStore'
+import { useWindowsStore } from '../../store/windows'
+import { Z_INDEX } from '../../styles/zIndex'
 import { StartMenu } from './StartMenu'
+
+interface DockProps {
+  isStartMenuOpen: boolean
+  onToggleStartMenu: () => void
+  onCloseStartMenu: () => void
+}
 
 interface DockItemProps {
   app: AppDefinition
   isOpen: boolean
+  isFocused: boolean
   mouseX: MotionValue<number>
   magnifyEnabled: boolean
-  onOpen: () => void
+  onClick: () => void
 }
 
 function DockAppButton({
   app,
   isOpen,
+  isFocused,
   mouseX,
   magnifyEnabled,
-  onOpen,
+  onClick,
 }: DockItemProps) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const Icon = app.icon
@@ -46,14 +56,17 @@ function DockAppButton({
       <motion.button
         ref={buttonRef}
         type="button"
-        onClick={onOpen}
-        aria-label={`Open ${app.title}`}
+        data-app-id={app.id}
+        onClick={onClick}
+        aria-label={app.title}
         style={magnifyEnabled ? { scale, transformOrigin: 'bottom center' } : undefined}
         className={[
           'group relative flex h-10 w-10 items-center justify-center rounded-xl border',
-          'border-[var(--glass-border)] bg-[var(--glass-tile)] text-text',
-          'transition-colors duration-150 hover:border-accent/45 hover:bg-[var(--glass-tile-hover)] hover:text-accent',
+          'transition-colors duration-150',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+          isFocused
+            ? 'border-accent/55 bg-accent/15 text-accent'
+            : 'border-[var(--glass-border)] bg-[var(--glass-tile)] text-text hover:border-accent/45 hover:bg-[var(--glass-tile-hover)] hover:text-accent',
         ].join(' ')}
       >
         <Icon className="h-[18px] w-[18px] stroke-[1.75]" aria-hidden="true" />
@@ -72,32 +85,56 @@ function DockAppButton({
         </span>
       </motion.button>
 
-      {/* Active indicator dot */}
+      {/* Open / focused indicator dot */}
       <span
         aria-hidden="true"
         className={[
-          'mt-1 h-1 w-1 rounded-full transition-opacity duration-150',
-          isOpen ? 'bg-accent opacity-100' : 'opacity-0',
+          'mt-1 h-1 rounded-full transition-all duration-150',
+          isFocused
+            ? 'w-2.5 bg-accent opacity-100 shadow-[0_0_8px_var(--accent)]'
+            : isOpen
+              ? 'w-1 bg-accent/55 opacity-100'
+              : 'w-1 opacity-0',
         ].join(' ')}
       />
     </div>
   )
 }
 
-export function Dock() {
+export function Dock({
+  isStartMenuOpen,
+  onToggleStartMenu,
+  onCloseStartMenu,
+}: DockProps) {
   const apps = useAppsStore((state) => state.apps)
-  const runningApps = useAppsStore((state) => state.runningApps)
   const openApp = useAppsStore((state) => state.openApp)
+  const windows = useWindowsStore((state) => state.windows)
+  const focusedWindowId = useWindowsStore((state) => state.focusedWindowId)
+  const minimizeWindow = useWindowsStore((state) => state.minimizeWindow)
+  const restoreWindow = useWindowsStore((state) => state.restoreWindow)
+  const focusWindow = useWindowsStore((state) => state.focusWindow)
   const prefersReducedMotion = Boolean(useReducedMotion())
 
-  const [isStartMenuOpen, setIsStartMenuOpen] = useState(false)
   const desktopStartBtnRef = useRef<HTMLButtonElement>(null)
   const mobileMoreBtnRef = useRef<HTMLButtonElement>(null)
   const mouseX = useMotionValue(Number.POSITIVE_INFINITY)
 
-  const handleCloseStartMenu = useCallback(() => {
-    setIsStartMenuOpen(false)
-  }, [])
+  const handleDockAppClick = (appId: AppId) => {
+    const win = windows.find((w) => w.appId === appId)
+    if (!win) {
+      openApp(appId)
+      return
+    }
+    if (win.minimized) {
+      restoreWindow(win.id)
+      return
+    }
+    if (focusedWindowId === win.id) {
+      minimizeWindow(win.id)
+      return
+    }
+    focusWindow(win.id)
+  }
 
   const mobileApps = MOBILE_DOCK_APP_IDS.map((id) =>
     apps.find((app) => app.id === id),
@@ -107,11 +144,14 @@ export function Dock() {
   const activeStartTriggerRef = isSmallScreen ? mobileMoreBtnRef : desktopStartBtnRef
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3">
+    <div
+      style={{ zIndex: Z_INDEX.DOCK }}
+      className="pointer-events-none fixed inset-x-0 bottom-3 flex justify-center px-3"
+    >
       <div className="pointer-events-auto relative w-full sm:w-auto">
         <StartMenu
           isOpen={isStartMenuOpen}
-          onClose={handleCloseStartMenu}
+          onClose={onCloseStartMenu}
           startButtonRef={activeStartTriggerRef}
         />
 
@@ -135,7 +175,7 @@ export function Dock() {
             <button
               ref={desktopStartBtnRef}
               type="button"
-              onClick={() => setIsStartMenuOpen((prev) => !prev)}
+              onClick={onToggleStartMenu}
               aria-label="Toggle start menu"
               aria-expanded={isStartMenuOpen}
               aria-controls="start-menu"
@@ -158,16 +198,23 @@ export function Dock() {
 
           {/* Six app icons with hover magnification */}
           <div className="flex items-end gap-2">
-            {apps.map((app) => (
-              <DockAppButton
-                key={app.id}
-                app={app}
-                isOpen={runningApps.includes(app.id)}
-                mouseX={mouseX}
-                magnifyEnabled={!prefersReducedMotion}
-                onOpen={() => openApp(app.id)}
-              />
-            ))}
+            {apps.map((app) => {
+              const win = windows.find((w) => w.appId === app.id)
+              const isOpen = Boolean(win)
+              const isFocused = Boolean(win && !win.minimized && focusedWindowId === win.id)
+
+              return (
+                <DockAppButton
+                  key={app.id}
+                  app={app}
+                  isOpen={isOpen}
+                  isFocused={isFocused}
+                  mouseX={mouseX}
+                  magnifyEnabled={!prefersReducedMotion}
+                  onClick={() => handleDockAppClick(app.id)}
+                />
+              )
+            })}
           </div>
         </motion.nav>
 
@@ -185,20 +232,37 @@ export function Dock() {
         >
           {mobileApps.map((app) => {
             const Icon = app.icon
-            const isOpen = runningApps.includes(app.id)
+            const win = windows.find((w) => w.appId === app.id)
+            const isOpen = Boolean(win)
+            const isFocused = Boolean(win && !win.minimized && focusedWindowId === win.id)
+
             return (
               <button
                 key={app.id}
                 type="button"
-                onClick={() => openApp(app.id)}
-                aria-label={`Open ${app.title}`}
-                className="flex flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                data-app-id={app.id}
+                onClick={() => handleDockAppClick(app.id)}
+                aria-label={app.title}
+                className={[
+                  'flex flex-col items-center gap-0.5 rounded-xl px-2 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  isFocused ? 'text-accent' : 'text-text-muted hover:text-accent',
+                ].join(' ')}
               >
                 <Icon className="h-[18px] w-[18px] stroke-[1.75]" aria-hidden="true" />
                 <span className="text-[10px] font-medium leading-none text-text">
                   {app.title === 'About Me' ? 'About' : app.title}
                 </span>
-                {isOpen && <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />}
+                <span
+                  aria-hidden="true"
+                  className={[
+                    'h-1 rounded-full transition-all duration-150',
+                    isFocused
+                      ? 'w-2 bg-accent opacity-100'
+                      : isOpen
+                        ? 'w-1 bg-accent/55 opacity-100'
+                        : 'w-1 opacity-0',
+                  ].join(' ')}
+                />
               </button>
             )
           })}
@@ -206,7 +270,7 @@ export function Dock() {
           <button
             ref={mobileMoreBtnRef}
             type="button"
-            onClick={() => setIsStartMenuOpen((prev) => !prev)}
+            onClick={onToggleStartMenu}
             aria-label="More options"
             aria-expanded={isStartMenuOpen}
             aria-controls="start-menu"

@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import { useEffect } from 'react'
 import { useThemeStore } from '../../store/useThemeStore'
 import { useWallpaperStore, type WallpaperId } from '../../store/useWallpaperStore'
+import { Z_INDEX } from '../../styles/zIndex'
 
 const WALLPAPER_CLASSES: Record<WallpaperId, { light: string; dark: string }> = {
   aurora: {
@@ -57,8 +58,8 @@ export function Wallpaper() {
   return (
     <motion.div
       aria-hidden="true"
-      style={prefersReducedMotion ? undefined : { x, y }}
-      className="pointer-events-none fixed -inset-4 z-0"
+      style={prefersReducedMotion ? { zIndex: Z_INDEX.WALLPAPER } : { x, y, zIndex: Z_INDEX.WALLPAPER }}
+      className="pointer-events-none fixed -inset-4"
     >
       <AnimatePresence mode="sync" initial={false}>
         <motion.div

@@ -1,4 +1,5 @@
-/** Placeholder Contact application window content. */
+import { AppPlaceholder } from './AppPlaceholder'
+
 export function Contact() {
-  return null
+  return <AppPlaceholder appId="contact" />
 }

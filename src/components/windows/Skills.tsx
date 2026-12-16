@@ -1,4 +1,5 @@
-/** Placeholder Skills application window content. */
+import { AppPlaceholder } from './AppPlaceholder'
+
 export function Skills() {
-  return null
+  return <AppPlaceholder appId="skills" />
 }

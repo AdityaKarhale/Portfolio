@@ -1,0 +1,8 @@
+export const Z_INDEX = {
+  WALLPAPER: 0,
+  DESKTOP_CONTENT: 10,
+  WINDOWS_LAYER: 20,
+  TOP_BAR: 30,
+  DOCK: 40,
+  OVERLAYS: 50,
+} as const
