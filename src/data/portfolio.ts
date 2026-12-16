@@ -24,6 +24,7 @@ export interface PortfolioProfile {
   githubUsername: string
   linkedin: string
   location: string
+  contactSubtitle: string
   objective: string
   softSkills: string[]
   hero: {
@@ -94,6 +95,7 @@ export const portfolio: PortfolioData = {
     githubUsername: 'AdityaKarhale',
     linkedin: 'https://www.linkedin.com/in/aditya-karhale-9992b7292',
     location: 'Chhatrapati Sambhajinagar, Maharashtra',
+    contactSubtitle: 'Open to Software Engineer / Trainee opportunities.',
     objective:
       'Detail-oriented Computer Science student with practical experience building scalable backend architectures, managing relational databases, and debugging complex application workflows. Seeking a Software Engineer / Trainee role to apply strong analytical problem-solving to design efficient server-side systems, maintain code quality, and adapt quickly across modern engineering stacks.',
     softSkills: [

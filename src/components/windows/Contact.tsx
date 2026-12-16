@@ -1,5 +1,5 @@
-import { AppPlaceholder } from './AppPlaceholder'
+import { ContactWindow } from './contact/ContactWindow'
 
 export function Contact() {
-  return <AppPlaceholder appId="contact" />
+  return <ContactWindow />
 }

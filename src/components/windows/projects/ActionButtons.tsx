@@ -31,7 +31,7 @@ export function ActionButtons({ project }: ActionButtonsProps) {
             aria-disabled="true"
             title="Live demo coming soon"
             onClick={(event) => event.preventDefault()}
-            className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-tile)] px-4 py-2 text-xs font-medium text-text-muted opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-border bg-bg/40 px-4 py-2 text-xs font-medium text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Live demo coming soon</span>
@@ -55,7 +55,7 @@ export function ActionButtons({ project }: ActionButtonsProps) {
             aria-disabled="true"
             title="Source link coming soon"
             onClick={(event) => event.preventDefault()}
-            className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-tile)] px-4 py-2 text-xs font-medium text-text-muted opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-border bg-bg/40 px-4 py-2 text-xs font-medium text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <SocialIcon id="github" className="h-3.5 w-3.5" />
             <span>Source link coming soon</span>

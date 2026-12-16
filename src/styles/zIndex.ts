@@ -5,4 +5,5 @@ export const Z_INDEX = {
   TOP_BAR: 30,
   DOCK: 40,
   OVERLAYS: 50,
+  BOOT_SCREEN: 60,
 } as const

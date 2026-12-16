@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: uncomment and replace with your deployed sitemap URL
+# Sitemap: https://example.com/sitemap.xml

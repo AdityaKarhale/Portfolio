@@ -65,9 +65,9 @@ export function Hero() {
         {profile.hero.greeting}
       </p>
 
-      <h1 className="mt-2 text-4xl sm:text-5xl xl:text-6xl font-light tracking-tight text-text">
+      <p className="mt-2 text-4xl sm:text-5xl xl:text-6xl font-light tracking-tight text-text">
         {profile.name}
-      </h1>
+      </p>
 
       <div
         aria-live="polite"

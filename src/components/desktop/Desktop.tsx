@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { useAppsStore } from '../../store/useAppsStore'
 import { useWindowsStore } from '../../store/windows'
 import { Z_INDEX } from '../../styles/zIndex'
 import { WindowManager } from '../windows/WindowManager'
@@ -20,6 +21,8 @@ export function Desktop() {
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const isCoarsePointer = useMediaQuery('(pointer: coarse)')
 
+  const apps = useAppsStore((state) => state.apps)
+  const openApp = useAppsStore((state) => state.openApp)
   const focusedWindowId = useWindowsStore((state) => state.focusedWindowId)
   const closeWindow = useWindowsStore((state) => state.closeWindow)
 
@@ -82,11 +85,20 @@ export function Desktop() {
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-bg text-text select-none">
+      <a
+        href="#desktop-workspace"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:border focus:border-accent focus:bg-surface focus:px-3 focus:py-1.5 focus:text-xs focus:font-medium focus:text-accent focus:shadow-md focus:outline-none"
+      >
+        Skip to desktop
+      </a>
+
       <Wallpaper />
 
       <TopBar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
 
       <main
+        id="desktop-workspace"
+        tabIndex={-1}
         ref={desktopBoundsRef}
         aria-label="Desktop workspace"
         style={{ zIndex: Z_INDEX.DESKTOP_CONTENT }}
@@ -98,8 +110,29 @@ export function Desktop() {
           event.preventDefault()
           setContextMenuPos({ x: event.clientX, y: event.clientY })
         }}
-        className="relative flex-1 overflow-y-auto px-4 pt-6 pb-24 sm:px-6 sm:pt-10 lg:overflow-hidden lg:pt-5 lg:pb-20"
+        className="relative flex-1 overflow-y-auto px-4 pt-6 pb-24 outline-none sm:px-6 sm:pt-10 lg:overflow-hidden lg:pt-5 lg:pb-20"
       >
+        <h1 className="sr-only">
+          Aditya Karhale - Software Engineer (Trainee) Portfolio
+        </h1>
+
+        <nav aria-label="Portfolio sections" className="sr-only">
+          <ul>
+            {apps.map((app) => (
+              <li key={app.id}>
+                <a
+                  href={`#${app.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    openApp(app.id)
+                  }}
+                >
+                  {app.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="flex h-full w-full flex-col gap-8 lg:grid lg:grid-cols-[320px_1fr_auto] lg:items-center lg:gap-6">
           {/* Center Hero */}
           <div className="order-1 flex items-center justify-center lg:order-2">

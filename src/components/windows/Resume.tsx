@@ -1,5 +1,5 @@
-import { AppPlaceholder } from './AppPlaceholder'
+import { ResumeWindow } from './resume/ResumeWindow'
 
 export function Resume() {
-  return <AppPlaceholder appId="resume" />
+  return <ResumeWindow />
 }

@@ -186,14 +186,21 @@ export function GitHubWidget({
       </div>
 
       {loading ? (
-        <div className="space-y-2 animate-pulse motion-reduce:animate-none" aria-label="Loading GitHub stats">
+        <div
+          className="space-y-2 animate-pulse motion-reduce:animate-none"
+          aria-label="Loading GitHub stats"
+        >
           <div className="flex gap-3">
-            <div className="h-4 w-20 rounded bg-text/10" />
-            <div className="h-4 w-20 rounded bg-text/10" />
+            <div className="h-[16px] w-20 rounded bg-text/10" />
+            <div className="h-[16px] w-20 rounded bg-text/10" />
           </div>
-          <div className="grid grid-cols-16 gap-1">
-            {Array.from({ length: 48 }).map((_, idx) => (
-              <div key={idx} className="h-2 w-2 rounded-[2px] bg-text/10" />
+          <div className="flex justify-between gap-[3px] pt-0.5">
+            {Array.from({ length: 16 }).map((_, colIdx) => (
+              <div key={colIdx} className="flex flex-col gap-[3px]">
+                {Array.from({ length: 7 }).map((__, rowIdx) => (
+                  <span key={rowIdx} className="h-2.5 w-2.5 rounded-[2px] bg-text/10" />
+                ))}
+              </div>
             ))}
           </div>
         </div>

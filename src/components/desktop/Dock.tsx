@@ -13,6 +13,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useAppsStore, type AppDefinition } from '../../store/useAppsStore'
 import { useWindowsStore } from '../../store/windows'
 import { Z_INDEX } from '../../styles/zIndex'
+import { preloadAppWindow } from '../windows/lazyApps'
 import { StartMenu } from './StartMenu'
 
 interface DockProps {
@@ -57,6 +58,8 @@ function DockAppButton({
         type="button"
         data-app-id={app.id}
         onClick={onClick}
+        onMouseEnter={() => preloadAppWindow(app.id)}
+        onFocus={() => preloadAppWindow(app.id)}
         aria-label={app.title}
         style={magnifyEnabled ? { scale, transformOrigin: 'bottom center' } : undefined}
         className={[
@@ -242,6 +245,8 @@ export function Dock({
                 type="button"
                 data-app-id={app.id}
                 onClick={() => handleDockAppClick(app.id)}
+                onTouchStart={() => preloadAppWindow(app.id)}
+                onFocus={() => preloadAppWindow(app.id)}
                 aria-label={app.title}
                 className={[
                   'flex flex-col items-center gap-0.5 rounded-xl px-2 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
