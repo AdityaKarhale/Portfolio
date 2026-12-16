@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,18 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Aditya Karhale | Software Engineer</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var isDark =
+            stored === 'dark' ||
+            (stored !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (_err) {}
+      })();
+    </script>
   </head>
   <body class="bg-bg text-text font-sans antialiased selection:bg-accent/20 selection:text-accent">
     <div id="root"></div>
