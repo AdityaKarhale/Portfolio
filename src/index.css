@@ -21,3 +21,74 @@ body,
   height: 100%;
   margin: 0;
 }
+
+/* 1. Aurora: soft gradient mesh + delicate dot matrix */
+.wallpaper-aurora-light {
+  background-color: #f4f6f8;
+  background-image:
+    radial-gradient(circle, rgba(15, 23, 42, 0.065) 1px, transparent 1px),
+    radial-gradient(at 14% 18%, rgba(13, 148, 136, 0.14) 0px, transparent 52%),
+    radial-gradient(at 84% 22%, rgba(56, 189, 248, 0.11) 0px, transparent 48%),
+    radial-gradient(at 72% 82%, rgba(14, 165, 233, 0.09) 0px, transparent 50%),
+    radial-gradient(at 24% 84%, rgba(148, 163, 184, 0.14) 0px, transparent 54%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.wallpaper-aurora-dark {
+  background-color: #0b0f17;
+  background-image:
+    radial-gradient(circle, rgba(241, 245, 249, 0.06) 1px, transparent 1px),
+    radial-gradient(at 14% 18%, rgba(45, 212, 191, 0.12) 0px, transparent 50%),
+    radial-gradient(at 84% 20%, rgba(56, 189, 248, 0.09) 0px, transparent 48%),
+    radial-gradient(at 68% 84%, rgba(20, 184, 166, 0.08) 0px, transparent 52%),
+    radial-gradient(at 22% 82%, rgba(30, 41, 59, 0.45) 0px, transparent 56%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* 2. Midnight Grid: crisp architectural grid lines + subtle corner glow */
+.wallpaper-midnight-grid-light {
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    radial-gradient(at 80% 15%, rgba(13, 148, 136, 0.11) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(59, 130, 246, 0.08) 0px, transparent 52%);
+  background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+}
+
+.wallpaper-midnight-grid-dark {
+  background-color: #080c14;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    radial-gradient(at 80% 15%, rgba(45, 212, 191, 0.1) 0px, transparent 48%),
+    radial-gradient(at 15% 85%, rgba(56, 189, 248, 0.07) 0px, transparent 54%);
+  background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+}
+
+/* 3. Soft Mesh: warm-cool slate washes + ultra-fine micro dots */
+.wallpaper-soft-mesh-light {
+  background-color: #f6f7f9;
+  background-image:
+    radial-gradient(circle, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    radial-gradient(at 50% 12%, rgba(20, 184, 166, 0.1) 0px, transparent 56%),
+    radial-gradient(at 10% 55%, rgba(148, 163, 184, 0.14) 0px, transparent 50%),
+    radial-gradient(at 90% 70%, rgba(99, 102, 241, 0.07) 0px, transparent 50%);
+  background-size: 18px 18px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.wallpaper-soft-mesh-dark {
+  background-color: #0d111a;
+  background-image:
+    radial-gradient(circle, rgba(241, 245, 249, 0.045) 1px, transparent 1px),
+    radial-gradient(at 50% 12%, rgba(45, 212, 191, 0.09) 0px, transparent 54%),
+    radial-gradient(at 12% 58%, rgba(51, 65, 85, 0.35) 0px, transparent 52%),
+    radial-gradient(at 88% 72%, rgba(99, 102, 241, 0.08) 0px, transparent 50%);
+  background-size: 18px 18px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-layer {
+    transition: none !important;
+  }
+}

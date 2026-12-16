@@ -6,22 +6,23 @@ export type AppId =
   | 'contact'
   | 'resume'
 
-export interface PortfolioProfile {
-  name: string
-  role: string
-  tagline: string
-  resumeUrl: string
+export interface ProjectShortcut {
+  id: string
+  shortName: string
 }
 
-export interface PortfolioData {
-  profile: PortfolioProfile
-}
+export const PROJECT_SHORTCUTS: ProjectShortcut[] = [
+  { id: 'online-bookstore', shortName: 'Online Bookstore' },
+  { id: 'weshare', shortName: 'WeShare' },
+  { id: 'library-management', shortName: 'Library Management' },
+  { id: 'media-remote-controller', shortName: 'Media Remote Controller' },
+]
 
-export const portfolioData: PortfolioData = {
-  profile: {
-    name: 'Aditya Karhale',
-    role: 'Software Engineer',
-    tagline: 'B.Tech Computer Science Student',
-    resumeUrl: '/Aditya_Karhale_Resume.pdf',
-  },
-}
+export const TOP_BAR_APPS: { id: AppId; label: string }[] = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'resume', label: 'Resume' },
+]
+
+export const MOBILE_DOCK_APP_IDS: AppId[] = ['projects', 'about', 'contact', 'resume']
